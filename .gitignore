@@ -1,0 +1,6 @@
+/vendor/
+/.phpstan/
+/.phpunit.cache/
+/.phpunit.result.cache
+/.pest/
+/tmp/

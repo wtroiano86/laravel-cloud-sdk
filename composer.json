@@ -1,0 +1,95 @@
+{
+    "name": "wtroiano/laravel-cloud-sdk",
+    "description": "PHP SDK for the Laravel Cloud REST API",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "~8.5.0",
+        "guzzlehttp/guzzle": "^7.9",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "driftingly/rector-laravel": "^2.6.2",
+        "larastan/larastan": "^3.12.2",
+        "laravel/pint": "^1.32.1",
+        "orchestra/testbench": "^11.0",
+        "pestphp/pest": "^5.2.1",
+        "pestphp/pest-plugin-type-coverage": "^5.0.2",
+        "phpstan/phpstan": "^2.2.16",
+        "rector/rector": "^2.6.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "WTroiano\\Cloud\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "@test:generated @no_additional_args",
+            "@test:lint @no_additional_args",
+            "@test:types @no_additional_args",
+            "@test:type-coverage @no_additional_args",
+            "@test:coverage"
+        ],
+        "lint": [
+            "@php vendor/bin/rector process",
+            "@php vendor/bin/rector process --config=rector-laravel.php",
+            "@php vendor/bin/pint"
+        ],
+        "test:lint": [
+            "@php vendor/bin/pint --test",
+            "@php vendor/bin/rector process --dry-run",
+            "@php vendor/bin/rector process --config=rector-laravel.php --dry-run"
+        ],
+        "test:types": "@php vendor/bin/phpstan analyse --memory-limit=1G",
+        "test:release": [
+            "@composer validate --strict",
+            "@composer audit --no-dev",
+            "@test",
+            "@test:distribution"
+        ],
+        "test:all": "@test",
+        "test:coverage": "@php -d memory_limit=1G -d pcov.directory=. -d xdebug.mode=coverage vendor/bin/pest --coverage --exactly=100.0",
+        "test:type-coverage": "@test:unit --type-coverage --min=100",
+        "test:unit": "@php -d memory_limit=1G vendor/bin/pest",
+        "generate": "python3 scripts/generate.py",
+        "test:generated": "python3 scripts/generate.py --check",
+        "test:distribution": "python3 scripts/check-distribution.py"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true
+    },
+    "suggest": {
+        "illuminate/support": "Optional Laravel 13 service provider and facade"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "WTroiano\\Cloud\\Laravel\\CloudServiceProvider"
+            ]
+        }
+    },
+    "archive": {
+        "exclude": [
+            "/.github",
+            "/.phpstan",
+            "/.phpunit.cache",
+            "/.git*",
+            "/vendor",
+            "/composer.lock",
+            "/tmp",
+            "/tests",
+            "/.editorconfig",
+            "/rector.php",
+            "/pint.json",
+            "/phpunit.xml",
+            "/phpstan.neon",
+            "/scripts",
+            "/rector-laravel.php"
+        ]
+    }
+}

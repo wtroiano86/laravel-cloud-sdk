@@ -1,0 +1,14 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/nesbot/carbon/extension.neon
+    - phar://phpstan.phar/conf/bleedingEdge.neon
+
+parameters:
+    level: max
+    paths:
+        - src
+        - config
+        - tests/Types
+    tmpDir: .phpstan
+    configDirectories:
+        - %currentWorkingDirectory%/config
