@@ -4,7 +4,7 @@ A PHP 8.5 client for the [Laravel Cloud API](https://cloud.laravel.com/api-docs/
 
 ## Install and authenticate
 
-Use PHP 8.5.x with the mbstring extension and Composer. The Composer package name is `wtroiano/laravel-cloud-sdk`. For a local installation, register this checkout in your application's Composer repositories, then require it. Once v0.1.0 is available in your Composer repository, use `composer require wtroiano/laravel-cloud-sdk:^0.1.0`.
+Use PHP 8.5.x with the mbstring extension and Composer. The SDK supports Guzzle `^7.9 || ^8.6.2`. For a tagged installation from your configured Composer repository, run `composer require "wtroiano/laravel-cloud-sdk:^0.1.0"`. To install a local checkout instead, register it as a path repository.
 
 ```sh
 composer config repositories.laravel-cloud path /absolute/path/to/laravel-cloud-sdk

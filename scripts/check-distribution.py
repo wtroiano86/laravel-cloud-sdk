@@ -42,9 +42,11 @@ with tempfile.TemporaryDirectory(prefix="cloud-sdk-", dir=scratch) as temporary:
                                                   "reference": digest, "shasum": digest})
     (consumer / "composer.json").write_text(json.dumps({
         "repositories": [{"type": "package", "package": package}],
-        "require": {package["name"]: args.version},
+        "require": {"guzzlehttp/guzzle": "8.6.2"},
     }))
     subprocess.run(["composer", "install", "--no-cache", "--no-interaction", "--no-dev"], cwd=consumer, check=True)
+    subprocess.run(["composer", "require", f"{package['name']}:{args.version}", "--no-cache", "--no-interaction"],
+                   cwd=consumer, check=True)
     shutil.copy(root / "scripts/consumer.php", consumer)
     subprocess.run(["php", "consumer.php"], cwd=consumer, check=True)
     print(f"Verified {len(expected)} archive files and standalone consumer.")
